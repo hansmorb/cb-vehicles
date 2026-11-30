@@ -13,6 +13,7 @@
 .gitlab-ci.yml
 .travis.yml
 .idea
+.nvmrc
 .wp-env.json
 .DS_Store
 Thumbs.db

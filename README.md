@@ -31,7 +31,8 @@ This section describes how to install the plugin and get it working.
 ## Development ##
 
 1. Clone the the repository
-2. Run `npm install` and `composer install`
+2. Switch to the Node.js version pinned in `.nvmrc` (currently `24.22.3`) with `nvm use`
+3. Run `npm install` and `composer install`
 
 **Update translations**
 
