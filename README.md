@@ -59,8 +59,11 @@ added German translations
 ### 0.1.5
 
 ATTENTION: You need to re-configure the hitches on items in case you have set them
+
 added: if enabled, item pages can recommend compatible trailers for bikes / cargo bikes according to the defined hitch
+
 added: several filter hooks to item page
+
 enhanced: now converts meters to km in range field
 
 ### 0.1.4
