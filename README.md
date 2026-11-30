@@ -4,7 +4,7 @@
 **Requires at least:** 5.9
 **Tested up to:** 7.0
 **Requires PHP:** 8.1
-**Stable tag:** 0.1.2
+**Stable tag:** 0.1.4
 **License:** GPLv2 or later
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,7 +31,8 @@ This section describes how to install the plugin and get it working.
 ## Development ##
 
 1. Clone the the repository
-2. Run `npm install` and `composer install`
+2. Switch to the Node.js version pinned in `.nvmrc` (currently `24.22.3`) with `nvm use`
+3. Run `npm install` and `composer install`
 
 **Update translations**
 
@@ -47,6 +48,12 @@ Run `grunt makepot`
 
 
 ## Changelog ##
+
+### 0.1.4 ###
+fix: vehicle_types.json override not applied because the route name was wrong
+
+### 0.1.3 ###
+fix: future incoming compatiblity with CommonsBooking
 
 ### 0.1.2 ###
 fix: gbfs fix vehicle type disappearing from station_status feed when not available at station
