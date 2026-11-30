@@ -278,6 +278,22 @@ class Item {
 	}
 
 	/**
+	 * Converts range from meters to km for better user legibility. GBFS requires meters though.
+	 * 
+	 * @param int|float|string $meters Range in meters.
+	 * @return string Formatted range in kilometers without the unit.
+	 */
+	public static function formatRangeInKm( $meters ): string {
+		if ( ! is_numeric( $meters ) ) {
+			return '';
+		}
+
+		$formatted = number_format_i18n( max( 0, (float) $meters ) / 1000, 1 );
+
+		return rtrim( rtrim( $formatted, '0' ), '.,' );
+	}
+
+	/**
 	 * @return array
 	 */
 	public static function getPropulsionTypes(): array

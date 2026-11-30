@@ -13,6 +13,7 @@ $prefix = CB_VEHICLES_METABOX_PREFIX;
 $form_factor         = get_post_meta( $post->ID, $prefix . 'form_factor', true );
 $propulsion_type     = get_post_meta( $post->ID, $prefix . 'propulsion_type', true );
 $max_range_meters    = get_post_meta( $post->ID, $prefix . 'max_range_meters', true );
+$max_range_km        = \CBVehicles\WordPress\CustomPostType\Item::formatRangeInKm( $max_range_meters );
 $wheel_count         = get_post_meta( $post->ID, $prefix . 'wheel_count', true );
 $max_permitted_speed = get_post_meta( $post->ID, $prefix . 'max_permitted_speed', true );
 $cargo_volume        = get_post_meta( $post->ID, $prefix . 'cargo_volume_capacity', true );
@@ -170,9 +171,9 @@ if ($form_factor || $propulsion_type || $max_range_meters || $wheel_count || $em
                 <i class="icon-road"></i>
                 <b><?php esc_html_e( 'Range:', 'cb-vehicles' ); ?></b>
                 <?php printf(
-                    /* translators: %s: range in meters */
-                    esc_html__( '%s m', 'cb-vehicles' ),
-                    esc_html( $max_range_meters )
+                    /* translators: %s: range in kilometers */
+                    esc_html__( '%s km', 'cb-vehicles' ),
+                    esc_html( $max_range_km )
                 ); ?>
             </li>
         <?php endif; ?>
