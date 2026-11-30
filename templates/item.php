@@ -53,6 +53,19 @@ $hitch_labels       = \CBVehicles\WordPress\CustomPostType\Item::getHitches();
 <?php endif; ?>
 
 <?php
+/**
+ * Fires after the owner paragraph and before the gallery.
+ *
+ * Themes/plugins can output additional owner-related information or
+ * text / logos honoring the sponsor of this item.
+ *
+ * @param int                        $post_id Item ID.
+ * @param \CommonsBooking\Model\Item $item    Item model.
+ */
+do_action( 'cb_vehicles_after_owner', $post->ID, $item );
+?>
+
+<?php
 $gallery_slides = [];
 
 $thumbnail_id  = get_post_thumbnail_id( $post->ID );
@@ -141,6 +154,18 @@ if ($form_factor || $propulsion_type || $max_range_meters || $wheel_count || $em
         <?php endif; ?>
 
     </ul>
+    <?php
+    /**
+     * Fires inside the top infos container, after the cb-vehicles rows.
+     *
+     * Allows themes/plugins to append their own item metadata to the compact
+     * info block shown before the technical details accordion.
+     *
+     * @param int                        $post_id Item ID.
+     * @param \CommonsBooking\Model\Item $item    Item model.
+     */
+    do_action( 'cb_vehicles_after_top_infos', $post->ID, $item );
+    ?>
 </div>
 
 <button type="button" class="accordion">
@@ -294,11 +319,45 @@ if ($form_factor || $propulsion_type || $max_range_meters || $wheel_count || $em
                 $hitch_types = [];
                 foreach ( $hitches as $hitch ) {
                     $hitch_type = $hitch[ $prefix . 'hitch_type' ] ?? '';
-                    if ( $hitch_type ) {
-                        $hitch_types[] = esc_html( $hitch_labels[ $hitch_type ] ?? $hitch_type );
+                    if ( ! $hitch_type ) {
+                        continue;
                     }
+
+                    $hitch_label = $hitch_labels[ $hitch_type ] ?? $hitch_type;
+
+                    /**
+                     * Filters the rendered HTML of a hitch label.
+                     *
+                     * Return inline HTML only; styling tags and links are allowed.
+                     *
+                     * @param string                     $hitch_html Escaped hitch label.
+                     * @param string                     $hitch_type Hitch type slug (e.g. haerry, weber).
+                     * @param int                        $post_id    Item ID.
+                     * @param \CommonsBooking\Model\Item $item       Item model.
+                     */
+                    $hitch_types[] = apply_filters( 'cb_vehicles_hitch_html', esc_html( $hitch_label ), $hitch_type, $post->ID, $item );
                 }
-                echo esc_html( implode( ', ', $hitch_types ) );
+                echo wp_kses(
+                    implode( ', ', $hitch_types ),
+                    array(
+                        'a'      => array(
+                            'href'   => true,
+                            'title'  => true,
+                            'target' => true,
+                            'rel'    => true,
+                            'class'  => true,
+                        ),
+                        'span'   => array( 'class' => true ),
+                        'strong' => array( 'class' => true ),
+                        'b'      => array( 'class' => true ),
+                        'em'     => array( 'class' => true ),
+                        'i'      => array( 'class' => true, 'aria-hidden' => true ),
+                        'u'      => array( 'class' => true ),
+                        'mark'   => array( 'class' => true ),
+                        'small'  => array( 'class' => true ),
+                        'br'     => array(),
+                    )
+                );
                 ?>
             </li>
         <?php endif; ?>
@@ -319,6 +378,17 @@ if ($form_factor || $propulsion_type || $max_range_meters || $wheel_count || $em
             </li>
         <?php endif; ?>
 
+        <?php
+        /**
+         * Fires at the end of the technical details list.
+         *
+         * Callbacks should output additional <li> rows for the existing list.
+         *
+         * @param int                        $post_id Item ID.
+         * @param \CommonsBooking\Model\Item $item    Item model.
+         */
+        do_action( 'cb_vehicles_after_technical_details', $post->ID, $item );
+        ?>
     </ul>
 </div>
 <?php endif; ?>
