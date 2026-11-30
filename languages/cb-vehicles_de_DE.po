@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CommonsBooking - Vehicles 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cb-vehicles\n"
-"POT-Creation-Date: 2026-07-09 15:10:00+00:00\n"
-"PO-Revision-Date: 2026-07-09 17:10+0200\n"
+"POT-Creation-Date: 2026-11-30 19:23:07+00:00\n"
+"PO-Revision-Date: 2026-11-30 20:26+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de_DE\n"
@@ -19,22 +19,22 @@ msgstr ""
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Bookmarks: \n"
 "X-Textdomain-Support: yes\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: includes/OptionsArray.php:5
+#: build/cb-vehicles/includes/OptionsArray.php:6 includes/OptionsArray.php:6
 msgid "CB Vehicles"
 msgstr "CB Vehicles"
 
-#: includes/OptionsArray.php:9
+#: build/cb-vehicles/includes/OptionsArray.php:10 includes/OptionsArray.php:10
 msgid "General"
 msgstr "Allgemein"
 
-#: includes/OptionsArray.php:13
+#: build/cb-vehicles/includes/OptionsArray.php:14 includes/OptionsArray.php:14
 msgid "Show frontend templates"
 msgstr "Zeige Frontend Templates"
 
-#: includes/OptionsArray.php:14
+#: build/cb-vehicles/includes/OptionsArray.php:15 includes/OptionsArray.php:15
 msgid ""
 "When enabled, the information you defined for each item will be nicely "
 "displayed in a list on the item page."
@@ -43,11 +43,43 @@ msgstr ""
 "für jeden Artikel übersichtlich in einer Liste auf der Artikelseite "
 "angezeigt."
 
-#: includes/OptionsArray.php:21
+#: build/cb-vehicles/includes/OptionsArray.php:20 includes/OptionsArray.php:20
+msgid "Show compatible trailers on item / trailer page"
+msgstr "Zeige kompatible Artikel auf Fahrrad- / Anhänger-Seite"
+
+#: build/cb-vehicles/includes/OptionsArray.php:21 includes/OptionsArray.php:21
+msgid ""
+"When available, the user will be shown trailers / bicycles compatible to the "
+"item they have selected. For this to work, you must define the same hitch in "
+"both items."
+msgstr ""
+"Sofern verfügbar, werden den Nutzenden Anhänger bzw. Fahrräder angezeigt, "
+"die mit dem von ihnen ausgewählten Artikel kompatibel sind. Damit das "
+"funktioniert, muss für beide Artikel dieselbe Anhängerkupplung angeben "
+"werden."
+
+#: build/cb-vehicles/includes/OptionsArray.php:26 includes/OptionsArray.php:26
+msgid "Check hitch capacity"
+msgstr "Maximalbelastung der Kupplung prüfen"
+
+#: build/cb-vehicles/includes/OptionsArray.php:27 includes/OptionsArray.php:27
+msgid ""
+"When enabled, compatible trailers are only shown if their empty weight plus "
+"cargo load capacity does not exceed the maximum towing capacity of the "
+"matching bicycle hitch. Trailers without weight data or bicycles without a "
+"hitch capacity are always shown."
+msgstr ""
+"Wenn aktiviert, werden kompatible Anhänger nur angezeigt, wenn ihr "
+"Leergewicht plus die Ladekapazität die maximale Anhängelast der "
+"entsprechenden Fahrradkupplung nicht überschreitet. Anhänger ohne "
+"Gewichtsangaben oder Fahrräder ohne Kupplungskapazität werden immer "
+"angezeigt."
+
+#: build/cb-vehicles/includes/OptionsArray.php:34 includes/OptionsArray.php:34
 msgid "GBFS Default Vehicle Types"
 msgstr "GBFS Standard Fahrzeugtyp"
 
-#: includes/OptionsArray.php:22
+#: build/cb-vehicles/includes/OptionsArray.php:35 includes/OptionsArray.php:35
 msgid ""
 "When publishing additional vehicle information to the GBFS API, some "
 "information is required, otherwise the data published will be considered "
@@ -63,22 +95,22 @@ msgstr ""
 "einem Haken an der entsprechenden Option im Artikel von der API Freigabe "
 "ausgeschlossen werden."
 
-#: includes/OptionsArray.php:26
+#: build/cb-vehicles/includes/OptionsArray.php:39 includes/OptionsArray.php:39
 msgid "Default form factor"
 msgstr "Standard Fahrzeugtyp"
 
-#: includes/OptionsArray.php:28
+#: build/cb-vehicles/includes/OptionsArray.php:41 includes/OptionsArray.php:41
 msgid ""
 "The default form factor that is used when none is defined at the item level."
 msgstr ""
 "Der Standard Fahrzeugtyp der verwendet wird, wenn kein Fahrzeugtyp auf "
 "Artikelebene angegeben wurde."
 
-#: includes/OptionsArray.php:35
+#: build/cb-vehicles/includes/OptionsArray.php:48 includes/OptionsArray.php:48
 msgid "Default propulsion type"
 msgstr "Standard Antriebsart"
 
-#: includes/OptionsArray.php:37
+#: build/cb-vehicles/includes/OptionsArray.php:50 includes/OptionsArray.php:50
 msgid ""
 "The default propulsion type that is used when none is defined at the item "
 "level."
@@ -86,11 +118,11 @@ msgstr ""
 "Die Antriebsart, die für Fahrzeuge angegeben wird, die keine Antriebsart "
 "definiert haben."
 
-#: includes/OptionsArray.php:44
+#: build/cb-vehicles/includes/OptionsArray.php:57 includes/OptionsArray.php:57
 msgid "Default max range (meters)"
 msgstr "Reichweite (Meter)"
 
-#: includes/OptionsArray.php:46
+#: build/cb-vehicles/includes/OptionsArray.php:59 includes/OptionsArray.php:59
 msgid ""
 "When a motor is defined in the propulsion type, a max range also has to be "
 "given."
@@ -98,10 +130,12 @@ msgstr ""
 "Wenn ein Motor als Antriebsart angegeben wird, muss auch eine maximale "
 "Reichweite angegeben werden."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:20
 #: src/WordPress/CustomPostType/Item.php:20
 msgid "Form factor"
 msgstr "Fahrzeugtyp"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:21
 #: src/WordPress/CustomPostType/Item.php:21
 msgid ""
 "The item's general form factor. When none is defined the defaults from the "
@@ -110,10 +144,12 @@ msgstr ""
 "Der Fahrzeugtyp des Fahrzeugs. Wenn keine angegeben wird, werden die "
 "Standardeinstellungen aus den Einstellungen verwendet."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:30
 #: src/WordPress/CustomPostType/Item.php:30
 msgid "Propulsion type"
 msgstr "Antriebsart"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:31
 #: src/WordPress/CustomPostType/Item.php:31
 msgid ""
 "The primary propulsion type of the vehicle. When none is defined the "
@@ -122,11 +158,13 @@ msgstr ""
 "Die primäre Antriebsart des Fahrzeugs. Wenn keine angegeben wird, werden die "
 "Standardeinstellungen aus den Einstellungen verwendet."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:40
 #: src/WordPress/CustomPostType/Item.php:40
 msgid "Range (meters) (required when using a motor)"
 msgstr ""
 "Reichweite (Meter) (Pflichtfeld, wenn Fahrzeug über einen Motor verfügt)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:41
 #: src/WordPress/CustomPostType/Item.php:41
 msgid ""
 "The range the vehicle can travel with a full charge / tank. When none is "
@@ -136,18 +174,22 @@ msgstr ""
 "Tank zurücklegen kann. Wenn kein Wert angegeben wird, werden die "
 "Standardwerte aus den Einstellungen verwendet."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:52
 #: src/WordPress/CustomPostType/Item.php:52
 msgid "Wheel count"
 msgstr "Räder"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:53
 #: src/WordPress/CustomPostType/Item.php:53
 msgid "Number of wheels this vehicle has"
 msgstr "Anzahl der Räder, über die dieses Fahrzeug verfügt"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:64
 #: src/WordPress/CustomPostType/Item.php:64
 msgid "Max permitted speed (km/h)"
 msgstr "Maximalgeschwindigkeit (km/h)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:65
 #: src/WordPress/CustomPostType/Item.php:65
 msgid ""
 "The maximum speed in kilometers per hour this vehicle is permitted to reach "
@@ -156,10 +198,12 @@ msgstr ""
 "Die Höchstgeschwindigkeit in Kilometern pro Stunde, die dieses Fahrzeug "
 "gemäß den örtlichen Genehmigungen und Vorschriften erreichen darf."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:76
 #: src/WordPress/CustomPostType/Item.php:76
 msgid "Cargo volume capacity (l)"
 msgstr "Ladevolumen (l)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:77
 #: src/WordPress/CustomPostType/Item.php:77
 msgid ""
 "Cargo volume available in the vehicle, expressed in liters. For cars, it "
@@ -170,28 +214,34 @@ msgstr ""
 "zwischen dem Kofferraumboden – einschließlich des Stauraums unter der "
 "Heckklappe – und der hinteren Ablage im Kofferraum."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:88
 #: src/WordPress/CustomPostType/Item.php:88
 msgid "Cargo load capacity (kg)"
 msgstr "Zuladung (kg)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:89
 #: src/WordPress/CustomPostType/Item.php:89
 msgid ""
 "The capacity of the vehicle cargo space (excluding passengers), expressed in "
 "kilograms."
 msgstr "The maximale Zuladung des Fahrzeugs (ohne Passagiere) in Kilogramm."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:100
 #: src/WordPress/CustomPostType/Item.php:100
 msgid "Empty weight (kg)"
 msgstr "Leergewicht (kg)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:101
 #: src/WordPress/CustomPostType/Item.php:101
 msgid "The weight of the vehicle when it is empty."
 msgstr "Das Leergewicht des Fahrzeugs."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:112
 #: src/WordPress/CustomPostType/Item.php:112
 msgid "Length (cm)"
 msgstr "Länge (cm)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:113
 #: src/WordPress/CustomPostType/Item.php:113
 msgid ""
 "The minimum length of the vehicle. For trailers, the length with the trailer "
@@ -200,70 +250,87 @@ msgstr ""
 "Die minimale Länge des Fahrzeugs. Für Anhänger ist das die Länge des "
 "Anhängers mit eingedrehter Deichsel."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:124
 #: src/WordPress/CustomPostType/Item.php:124
 msgid "Width (cm)"
 msgstr "Breite (cm)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:125
 #: src/WordPress/CustomPostType/Item.php:125
 msgid "The width of the vehicle at its widest point."
 msgstr "Wie weit das Fahrzeug an seinem weitesten Punkt ist."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:136
 #: src/WordPress/CustomPostType/Item.php:136
 msgid "Loading area length (cm)"
 msgstr "Ladefläche Länge (cm)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:137
 #: src/WordPress/CustomPostType/Item.php:137
 msgid "The length of just the loading area"
 msgstr "Die Länge der Ladefläche"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:148
 #: src/WordPress/CustomPostType/Item.php:148
 msgid "Loading area width (cm)"
 msgstr "Ladefläche Breite (cm)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:149
 #: src/WordPress/CustomPostType/Item.php:149
 msgid "The width of just the loading area"
 msgstr "Die Breite der Ladefläche"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:160
 #: src/WordPress/CustomPostType/Item.php:160
 msgid "Adjustable seat post?"
 msgstr "Sitz verstellbar?"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:161
 #: src/WordPress/CustomPostType/Item.php:161
 msgid "Is the seat post adjustable?"
 msgstr "Ist die Höhe des Sitzes verstellbar?"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:167
 #: src/WordPress/CustomPostType/Item.php:167
 msgid "Handlebar adjustable?"
 msgstr "Lenkerstange verstellbar?"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:168
 #: src/WordPress/CustomPostType/Item.php:168
 msgid "Is the handlebar adjustable?"
 msgstr "Ist die Höhe der Lenkerstange verstellbar?"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:174
 #: src/WordPress/CustomPostType/Item.php:174
 msgid "Hitches"
 msgstr "Kupplungen"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:175
 #: src/WordPress/CustomPostType/Item.php:175
 msgid "The hitches attached to the vehicle."
 msgstr "Die Kupplungen, die an dem Fahrzeug montiert sind."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:180
 #: src/WordPress/CustomPostType/Item.php:180
 msgid "Hitch {#}"
 msgstr "Kupplung {#}"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:181
 #: src/WordPress/CustomPostType/Item.php:181
 msgid "Add hitch"
 msgstr "Kupplung hinzufügen"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:182
 #: src/WordPress/CustomPostType/Item.php:182
 msgid "Remove hitch"
 msgstr "Kupplung entfernen"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:186
 #: src/WordPress/CustomPostType/Item.php:186
 msgid "Hitch type"
 msgstr "Kupplungstyp"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:187
 #: src/WordPress/CustomPostType/Item.php:187
 msgid ""
 "What kind of trailer hitch is used by the vehicle? This is used to find "
@@ -272,42 +339,52 @@ msgstr ""
 "Welche Art von Kupplung wird von dem Fahrzeug verwendet? Diese Information "
 "kann genutzt werden, um kompatible Anhänger für diesen Artikel zu finden."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:196
 #: src/WordPress/CustomPostType/Item.php:196
 msgid "Hitch maximum towing capacity (kg)"
 msgstr "Kupplung maximale Anhängelast (kg)"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:197
 #: src/WordPress/CustomPostType/Item.php:197
 msgid "The maximum towing capacity that the hitch is rated for in kilograms."
 msgstr "Die maximale Anhängelast der Anhängerkupplung in Kilogramm."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:210
 #: src/WordPress/CustomPostType/Item.php:210
 msgid "Make"
 msgstr "Marke"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:211
 #: src/WordPress/CustomPostType/Item.php:211
 msgid "The name of the vehicle manufacturer"
 msgstr "Der Name des Herstellers des Artikels"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:217
 #: src/WordPress/CustomPostType/Item.php:217
 msgid "Model"
 msgstr "Modell"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:218
 #: src/WordPress/CustomPostType/Item.php:218
 msgid "The name of the vehicle model"
 msgstr "Der Name des Modells des Fahrzeugs"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:224
 #: src/WordPress/CustomPostType/Item.php:224
 msgid "Gallery"
 msgstr "Galerie"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:225
 #: src/WordPress/CustomPostType/Item.php:225
 msgid "Additional pictures of the vehicle. Will be displayed in a gallery."
 msgstr "Zusätzliche Bilder des Fahrzeugs. Werden in einer Galerie angezeigt."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:252
 #: src/WordPress/CustomPostType/Item.php:252
 msgid "Owner"
 msgstr "Eigentümer / Sponsor"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:253
 #: src/WordPress/CustomPostType/Item.php:253
 msgid ""
 "Who is the owner of the vehicle? Some owners want their name displayed, do "
@@ -318,10 +395,12 @@ msgstr ""
 "der Sponsor oder die Quelle der Fördermittel aus denen der Artikel "
 "finanziert wurde."
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:259
 #: src/WordPress/CustomPostType/Item.php:259
 msgid "Owner logo"
 msgstr "Logo des Eigentümers"
 
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:260
 #: src/WordPress/CustomPostType/Item.php:260
 msgid ""
 "An image representative of the lessor. This is usually a company logo. It "
@@ -331,205 +410,252 @@ msgstr ""
 "handelt es sich dabei um ein Firmenlogo. Es wird direkt neben dem Namen des "
 "Eigentümers angezeigt."
 
-#: src/WordPress/CustomPostType/Item.php:286
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:286
+#: src/WordPress/CustomPostType/Item.php:302
 msgid "Human powered"
 msgstr "Muskelgetrieben"
 
-#: src/WordPress/CustomPostType/Item.php:287
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:287
+#: src/WordPress/CustomPostType/Item.php:303
 msgid "Electric assist"
 msgstr "Elektrische Unterstützung"
 
-#: src/WordPress/CustomPostType/Item.php:288
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:288
+#: src/WordPress/CustomPostType/Item.php:304
 msgid "Electric (throttle)"
 msgstr "Elektrisch (mit Gasgriff)"
 
-#: src/WordPress/CustomPostType/Item.php:289
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:289
+#: src/WordPress/CustomPostType/Item.php:305
 msgid "Gasoline Combustion Engine"
 msgstr "Benzin Verbrennermotor"
 
-#: src/WordPress/CustomPostType/Item.php:290
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:290
+#: src/WordPress/CustomPostType/Item.php:306
 msgid "Diesel Combustion Engine"
 msgstr "Diesel Verbrennermotor"
 
-#: src/WordPress/CustomPostType/Item.php:291
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:291
+#: src/WordPress/CustomPostType/Item.php:307
 msgid "Hybrid (Combustion engine / electric motor)"
 msgstr "Hybrid (Verbrennungsmotor / Elektrischer Motor)"
 
-#: src/WordPress/CustomPostType/Item.php:292
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:292
+#: src/WordPress/CustomPostType/Item.php:308
 msgid "Plug-in hybrid"
 msgstr "Plug-in Hybrid"
 
-#: src/WordPress/CustomPostType/Item.php:293
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:293
+#: src/WordPress/CustomPostType/Item.php:309
 msgid "Hydrogel fuel cell"
 msgstr "Brennstoffzelle"
 
-#: src/WordPress/CustomPostType/Item.php:303
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:303
+#: src/WordPress/CustomPostType/Item.php:319
 msgid "Cargo bike"
 msgstr "Lastenrad"
 
-#: src/WordPress/CustomPostType/Item.php:304
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:304
+#: src/WordPress/CustomPostType/Item.php:320
 msgid "Bicycle"
 msgstr "Fahrrad"
 
-#: src/WordPress/CustomPostType/Item.php:305
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:305
+#: src/WordPress/CustomPostType/Item.php:321
 msgid "Bicycle trailer"
 msgstr "Fahrradanhänger"
 
-#: src/WordPress/CustomPostType/Item.php:306
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:306
+#: src/WordPress/CustomPostType/Item.php:322
 msgid "Adaptive bike"
 msgstr "Inklusionsräder"
 
-#: src/WordPress/CustomPostType/Item.php:307
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:307
+#: src/WordPress/CustomPostType/Item.php:323
 msgid "Moped"
 msgstr "Moped"
 
-#: src/WordPress/CustomPostType/Item.php:308
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:308
+#: src/WordPress/CustomPostType/Item.php:324
 msgid "Scooter with rider standing up"
 msgstr "Roller mit stehendem Fahrer"
 
-#: src/WordPress/CustomPostType/Item.php:309
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:309
+#: src/WordPress/CustomPostType/Item.php:325
 msgid "Scooter with rider seated"
 msgstr "Roller mit Fahrersitz"
 
-#: src/WordPress/CustomPostType/Item.php:310
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:310
+#: src/WordPress/CustomPostType/Item.php:326
 msgid "Car"
 msgstr "Auto"
 
-#: src/WordPress/CustomPostType/Item.php:311
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:311
+#: src/WordPress/CustomPostType/Item.php:327
 msgid "Other"
 msgstr "Andere"
 
-#: src/WordPress/CustomPostType/Item.php:326
+#: build/cb-vehicles/src/WordPress/CustomPostType/Item.php:326
+#: src/WordPress/CustomPostType/Item.php:342
 msgid "Croozer® (pre 2016)"
 msgstr "Croozer® (vor 2016)"
 
 #. translators: %s: owner name
-#: templates/item.php:43
+#: build/cb-vehicles/templates/item.php:43 templates/item.php:44
 msgid "Provided by %s"
 msgstr "Bereitgestellt von %s"
 
 #. translators: %s: speed in km/h
-#: templates/item.php:114
+#: build/cb-vehicles/templates/item.php:114 templates/item.php:128
 msgid "Electric assist up to %s km/h"
 msgstr "Elektrische Unterstützung bis zu %s km/h"
 
-#: templates/item.php:118
+#: build/cb-vehicles/templates/item.php:118 templates/item.php:132
 msgid "No electric assist"
 msgstr "Keine elektrische Unterstützung"
 
 #. translators: %s: speed in km/h
-#: templates/item.php:124
+#: build/cb-vehicles/templates/item.php:124 templates/item.php:138
 msgid "(max. %s km/h)"
 msgstr "(max. %s km/h)"
 
 #. translators: %s: weight in kg
-#: templates/item.php:137
+#: build/cb-vehicles/templates/item.php:137 templates/item.php:151
 msgid "Load capacity: %s kg"
 msgstr "Zuladung: %s kg"
 
-#: templates/item.php:147
+#: build/cb-vehicles/templates/item.php:147 templates/item.php:173
 msgid "Technical details"
 msgstr "Technische Infos"
 
-#: templates/item.php:155
+#: build/cb-vehicles/templates/item.php:155 templates/item.php:181
 msgid "Vehicle type:"
 msgstr "Fahrzeugtyp:"
 
-#: templates/item.php:163
+#: build/cb-vehicles/templates/item.php:163 templates/item.php:189
 msgid "Propulsion type:"
 msgstr "Antriebsart:"
 
-#: templates/item.php:171
+#: build/cb-vehicles/templates/item.php:171 templates/item.php:197
 msgid "Range:"
 msgstr "Reichweite:"
 
 #. translators: %s: range in meters
-#: templates/item.php:174
+#: build/cb-vehicles/templates/item.php:174
 msgid "%s m"
 msgstr "%s m"
 
-#: templates/item.php:183
+#: build/cb-vehicles/templates/item.php:183 templates/item.php:209
 msgid "Wheel count:"
 msgstr "Anzahl Räder:"
 
-#: templates/item.php:191
+#: build/cb-vehicles/templates/item.php:191 templates/item.php:217
 msgid "Empty weight:"
 msgstr "Leergewicht:"
 
 #. translators: %s: weight in kg
-#: templates/item.php:194 templates/item.php:218
+#: build/cb-vehicles/templates/item.php:194
+#: build/cb-vehicles/templates/item.php:218 templates/item.php:220
+#: templates/item.php:244
 msgid "%s kg"
 msgstr "%s kg"
 
-#: templates/item.php:203
+#: build/cb-vehicles/templates/item.php:203 templates/item.php:229
 msgid "Cargo volume:"
 msgstr "Ladevolumen:"
 
 #. translators: %s: volume in liters
-#: templates/item.php:206
+#: build/cb-vehicles/templates/item.php:206 templates/item.php:232
 msgid "%s l"
 msgstr "%s l"
 
-#: templates/item.php:215
+#: build/cb-vehicles/templates/item.php:215 templates/item.php:241
 msgid "Cargo load capacity:"
 msgstr "Zuladung:"
 
-#: templates/item.php:227
+#: build/cb-vehicles/templates/item.php:227 templates/item.php:253
 msgid "Width:"
 msgstr "Breite:"
 
 #. translators: %s: width in cm
 #. translators: %s: length in cm
-#: templates/item.php:230 templates/item.php:242
+#: build/cb-vehicles/templates/item.php:230
+#: build/cb-vehicles/templates/item.php:242 templates/item.php:256
+#: templates/item.php:268
 msgid "%s cm"
 msgstr "%s cm"
 
-#: templates/item.php:239
+#: build/cb-vehicles/templates/item.php:239 templates/item.php:265
 msgid "Length:"
 msgstr "Länge:"
 
-#: templates/item.php:251
+#: build/cb-vehicles/templates/item.php:251 templates/item.php:277
 msgid "Loading area:"
 msgstr "Ladefläche:"
 
 #. translators: 1: length in cm, 2: width in cm
-#: templates/item.php:255
+#: build/cb-vehicles/templates/item.php:255 templates/item.php:281
 msgid "%1$s cm × %2$s cm"
 msgstr "%1$s cm × %2$s cm"
 
 #. translators: %s: length in cm
-#: templates/item.php:262
+#: build/cb-vehicles/templates/item.php:262 templates/item.php:288
 msgid "%s cm (length)"
 msgstr "%s cm (Länge)"
 
 #. translators: %s: width in cm
-#: templates/item.php:268
+#: build/cb-vehicles/templates/item.php:268 templates/item.php:294
 msgid "%s cm (width)"
 msgstr "%s cm (Breite9"
 
-#: templates/item.php:278
+#: build/cb-vehicles/templates/item.php:278 templates/item.php:304
 msgid "Seat post adjustable"
 msgstr "Sitzhöhe verstellbar"
 
-#: templates/item.php:285
+#: build/cb-vehicles/templates/item.php:285 templates/item.php:311
 msgid "Handlebar adjustable"
 msgstr "Lenkerstange verstellbar"
 
-#: templates/item.php:292
+#: build/cb-vehicles/templates/item.php:292 templates/item.php:318
 msgid "Hitches:"
 msgstr "Kupplungen:"
 
-#: templates/item.php:310
+#: build/cb-vehicles/templates/item.php:310 templates/item.php:370
 msgid "Make / Model:"
 msgstr "Marke / Modell:"
 
-#: templates/item.php:313
+#: build/cb-vehicles/templates/item.php:313 templates/item.php:373
 msgid "Make:"
 msgstr "Marke:"
 
-#: templates/item.php:316
+#: build/cb-vehicles/templates/item.php:316 templates/item.php:376
 msgid "Model:"
 msgstr "Modell:"
+
+#: build/cb-vehicles/templates/items_postgrid.php:29
+#: templates/items_postgrid.php:29
+msgid "Compatible bikes"
+msgstr "Passende Räder"
+
+#: build/cb-vehicles/templates/items_postgrid.php:30
+#: templates/items_postgrid.php:30
+msgid "Compatible trailers"
+msgstr "Passende Anhänger"
+
+#: build/cb-vehicles/templates/items_postgrid.php:44
+#: templates/items_postgrid.php:44
+msgid "At the same location"
+msgstr "Am gleichen Standort"
+
+#: build/cb-vehicles/templates/items_postgrid.php:48
+#: templates/items_postgrid.php:48
+msgid "At other locations"
+msgstr "An anderen Standorten"
+
+#. translators: %s: range in kilometers
+#: templates/item.php:200
+msgid "%s km"
+msgstr "%s km"
 
 #. Plugin Name of the plugin/theme
 msgid "CommonsBooking - Vehicles"
