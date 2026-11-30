@@ -22,13 +22,13 @@
 }
 
 /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-.active, .accordion:hover {
+.accordion.active, .accordion:hover {
   background-color: var(--commonsbooking-color-secondary);
 }
 
 .panel {
   padding: 0 18px;
-  background-color: white;
+  background-color: var(--commonsbooking-color-bg, #fff);
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.2s ease-out;
@@ -40,7 +40,7 @@
   margin-left: 5px;
 }
 
-button.active:after{
+button.accordion.active:after{
   content: "\2796"; /* Unicode character for "minus" sign (-) */
 }
 
