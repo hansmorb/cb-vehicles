@@ -18,6 +18,8 @@ describe("CB Vehicles admin integration", () => {
     cy.contains(".nav-tab", "CB Vehicles").should("have.class", "nav-tab-active");
     cy.contains("h4", "General").should("be.visible");
     cy.contains("label", "Show frontend templates").should("be.visible");
+    cy.contains("label", "Check hitch capacity").should("be.visible");
+    cy.get("#check_hitch_capacity").should("exist");
     cy.contains("h4", "GBFS Default Vehicle Types").should("be.visible");
     cy.contains("label", "Default form factor").should("be.visible");
     cy.get("#default_form_factor").should("have.value", "cargo_bicycle");

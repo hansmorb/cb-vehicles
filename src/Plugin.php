@@ -138,6 +138,29 @@ class Plugin {
 
 				include CB_VEHICLES_PATH . '/templates/item.php';
 			});
+
+			if (Settings::getOption('commonsbooking_options_cb_vehicles', 'show_compatible_items' ) == "on") {
+				add_action('commonsbooking_before_item-single', function () {
+					//Compatible items styles
+					wp_enqueue_style(
+						CB_VEHICLES_TRANSLATION_DOMAIN . '_postgrid_css',
+						CB_VEHICLES_PLUGIN_URL . '/assets/css/postgrid.css',
+						[],
+						CB_VEHICLES_VERSION
+					);
+
+					//Compatible items scripts
+					wp_enqueue_script(
+						CB_VEHICLES_TRANSLATION_DOMAIN . '_postgrid_js',
+						CB_VEHICLES_PLUGIN_URL . '/assets/js/postgrid.js',
+						[ 'jquery', 'imagesloaded', 'masonry' ],
+						CB_VEHICLES_VERSION,
+						true
+					);
+
+					include CB_VEHICLES_PATH . '/templates/items_postgrid.php';
+				}, 20);
+			}
 		}
 	}
 

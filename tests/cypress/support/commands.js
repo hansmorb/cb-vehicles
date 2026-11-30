@@ -1,4 +1,4 @@
-// Shared E2E helpers for the GBFS API tests.
+// Shared E2E helpers for the CB Vehicles tests.
 
 const GBFS_FIXTURE_PATH =
   "/var/www/html/wp-content/plugins/cb-vehicles/tests/cypress/wordpress-files/content-example.xml";
@@ -49,4 +49,28 @@ Cypress.Commands.add("importGbfsFixtures", () => {
 Cypress.Commands.add("setupGbfsFixtures", () => {
   cy.setupGbfsApi();
   return cy.importGbfsFixtures();
+});
+
+// Enable the cb-vehicles frontend templates and the compatible items section.
+Cypress.Commands.add("setupCompatibleItems", () => {
+  cy.setupGbfsFixtures();
+  return cy.wpCli(
+    `eval 'update_option("commonsbooking_options_cb_vehicles", array_merge((array) get_option("commonsbooking_options_cb_vehicles", array()), array("frontend_enabled" => "on", "show_compatible_items" => "on", "check_hitch_capacity" => "off")));'`
+  );
+});
+
+// Toggle the compatible items section without changing the other options.
+Cypress.Commands.add("setShowCompatibleItems", (enabled) => {
+  const value = enabled ? "on" : "off";
+  return cy.wpCli(
+    `eval 'update_option("commonsbooking_options_cb_vehicles", array_merge((array) get_option("commonsbooking_options_cb_vehicles", array()), array("show_compatible_items" => "${value}")));'`
+  );
+});
+
+// Toggle the optional hitch capacity check.
+Cypress.Commands.add("setCheckHitchCapacity", (enabled) => {
+  const value = enabled ? "on" : "off";
+  return cy.wpCli(
+    `eval 'update_option("commonsbooking_options_cb_vehicles", array_merge((array) get_option("commonsbooking_options_cb_vehicles", array()), array("check_hitch_capacity" => "${value}")));'`
+  );
 });
