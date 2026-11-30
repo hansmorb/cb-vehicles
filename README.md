@@ -44,11 +44,11 @@ Run `grunt makepot`
 
 ### Frontend example
 
-![Example how the item information is displayed in the frontend (the technical information box is expandable)](http://ps.w.org/cb-vehicles/screenshots/demo_010_english.png)
+![Example how the item information is displayed in the frontend (the technical information box is expandable)](screenshots/demo_010_english.png)
 
 ### Backend example
 
-![This is how that same information is configured using the WP backend.](http://ps.w.org/cb-vehicles/demo_010_backend_english.png)
+![This is how that same information is configured using the WP backend.](screenshots/demo_010_backend_english.png)
 
 ## Changelog
 
