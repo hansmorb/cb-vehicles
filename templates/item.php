@@ -291,14 +291,14 @@ if ($form_factor || $propulsion_type || $max_range_meters || $wheel_count || $em
                 <i class="icon-link"></i>
                 <b><?php esc_html_e( 'Hitches:', 'cb-vehicles' ); ?></b>
                 <?php
-                $hitch_names = [];
+                $hitch_types = [];
                 foreach ( $hitches as $hitch ) {
-                    $hitch_make = $hitch[ $prefix . 'hitch_make' ] ?? '';
-                    if ( $hitch_make ) {
-                        $hitch_names[] = esc_html( $hitch_labels[ $hitch_make ] ?? $hitch_make );
+                    $hitch_type = $hitch[ $prefix . 'hitch_type' ] ?? '';
+                    if ( $hitch_type ) {
+                        $hitch_types[] = esc_html( $hitch_labels[ $hitch_type ] ?? $hitch_type );
                     }
                 }
-                echo esc_html( implode( ', ', $hitch_names ) );
+                echo esc_html( implode( ', ', $hitch_types ) );
                 ?>
             </li>
         <?php endif; ?>

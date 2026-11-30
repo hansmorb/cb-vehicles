@@ -185,7 +185,7 @@ class Item {
 						array(
 						'name'       => esc_html__( 'Hitch type', 'cb-vehicles' ),
 						'desc'       => esc_html__ ('What kind of trailer hitch is used by the vehicle? This is used to find compatible trailers for the item.', 'cb-vehicles' ),
-						'id'         => CB_VEHICLES_METABOX_PREFIX . 'hitch_make',
+						'id'         => CB_VEHICLES_METABOX_PREFIX . 'hitch_type',
 						'type'       => 'select',
 						'show_option_none' => true,
 						'default'   => 'none',

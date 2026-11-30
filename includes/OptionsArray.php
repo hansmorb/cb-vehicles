@@ -21,6 +21,12 @@ return array(
 						'desc' => esc_html__( 'When available, the user will be shown trailers / bicycles compatible to the item they have selected. For this to work, you must define the same hitch in both items.', 'cb-vehicles'),
 						'id'   => 'show_compatible_items',
 						'type' => 'checkbox'
+					),
+					array(
+						'name' => esc_html__( 'Check hitch capacity', 'cb-vehicles' ),
+						'desc' => esc_html__( 'When enabled, compatible trailers are only shown if their empty weight plus cargo load capacity does not exceed the maximum towing capacity of the matching bicycle hitch. Trailers without weight data or bicycles without a hitch capacity are always shown.', 'cb-vehicles' ),
+						'id'   => 'check_hitch_capacity',
+						'type' => 'checkbox'
 					)
 				),
 			),

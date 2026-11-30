@@ -1,0 +1,219 @@
+/*
+* Responsive post grid with Masonry
+* Copyright (c) 2022 by maximsv (https://codepen.io/maximsv/pen/MbaNMz)
+* Fork of an original work Responsive post grid with Masonry (https://codepen.io/maximelafarie/pen/bVXMBR)
+*
+* Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+*
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+*
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+.cb-vehicles-compatible-items *,
+.cb-vehicles-compatible-items *::before,
+.cb-vehicles-compatible-items *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.cb-vehicles-compatible-items .grid__wrapper {
+	max-width: 1000px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 1.5em;
+	padding-bottom: 1.5em;
+}
+
+.cb-vehicles-compatible-items .grid {
+	float: none;
+	width: 100%;
+	padding-left: 0.2em;
+	padding-right: 0.2em;
+	padding-bottom: 0.4em;
+}
+
+@media screen and (min-width: 40.063em) {
+	.cb-vehicles-compatible-items .grid {
+		float: left;
+		width: 50%;
+	}
+}
+
+.cb-vehicles-compatible-items .card {
+	cursor: pointer;
+}
+
+.cb-vehicles-compatible-items .grid img {
+	height: auto;
+	max-width: 100%;
+}
+
+.cb-vehicles-compatible-items .card__image {
+	background-color: var(--commonsbooking-color-secondary, #00878d);
+	border-radius: 3px;
+	display: block;
+	min-height: 180px;
+	overflow: hidden;
+	position: relative;
+}
+
+.cb-vehicles-compatible-items .card__image > img {
+	display: block;
+	margin-bottom: 0;
+	width: 100%;
+	transition: all 0.25s ease-in-out;
+}
+
+.cb-vehicles-compatible-items .card__image:hover > img {
+	transform: scale(1.2);
+}
+
+.cb-vehicles-compatible-items .card__overlay {
+	bottom: 0;
+	display: block;
+	height: 100%;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: 100%;
+	z-index: 1;
+}
+
+.cb-vehicles-compatible-items .card__overlay--blue {
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 132, 139, 0.19));
+	z-index: 2;
+}
+
+.cb-vehicles-compatible-items .card__overlay--blue:hover {
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 132, 139, 0.78));
+}
+
+.cb-vehicles-compatible-items .card__overlay-content {
+	bottom: 0;
+	margin-left: 5px;
+	position: absolute;
+	z-index: 3;
+}
+
+.cb-vehicles-compatible-items .card__title {
+	color: #fff;
+	display: inline-block;
+	font-size: 1.5em;
+	font-weight: 700;
+	line-height: 1.2;
+	margin-bottom: 0.25em;
+	text-decoration: none;
+	transition: all 0.3s ease-out;
+}
+
+.cb-vehicles-compatible-items .card__title:hover {
+	color: rgba(255, 255, 255, 0.7);
+	text-decoration: none;
+}
+
+.cb-vehicles-compatible-items .card__meta {
+	margin: 0 -1em 0.75em 0;
+}
+
+.cb-vehicles-compatible-items .card__meta.card__meta--last {
+	margin-bottom: 5px;
+}
+
+.cb-vehicles-compatible-items .card__meta li {
+	color: #f8f8f8;
+	display: inline;
+	font-size: 0.85em;
+	font-variant: small-caps;
+	letter-spacing: 1px;
+	list-style-type: none;
+	margin-bottom: 0;
+	padding-right: 1em;
+}
+
+.cb-vehicles-compatible-items .card__meta li:not(:last-child)::after {
+	color: rgba(255, 255, 255, 0.25);
+	content: "●";
+	font-style: normal;
+	position: relative;
+	right: -0.6em;
+}
+
+.cb-vehicles-compatible-items .card .card__meta li a,
+.cb-vehicles-compatible-items .card .card__meta li a:visited {
+	color: #f8f8f8;
+	text-decoration: none;
+}
+
+.cb-vehicles-compatible-items .cb-vehicles-map-marker {
+	display: inline-block;
+	fill: currentColor;
+	height: 1em;
+	vertical-align: -0.125em;
+	width: 1em;
+}
+
+.cb-vehicles-compatible-items .card__meta.card__meta--last.card__hidden {
+	display: none;
+}
+
+.cb-vehicles-compatible-items .card__image:hover .card__meta.card__meta--last.card__hidden {
+	display: block;
+}
+
+.cb-vehicles-compatible-items__location {
+	margin: 1em 0 0;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability {
+	display: inline-flex;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day {
+	background-clip: padding-box;
+	border-radius: 7px;
+	color: #fff;
+	flex: 0 0 auto;
+	font-weight: bold;
+	margin-right: 3px;
+	text-align: center;
+	width: 30px;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day.available {
+	background-color: var(--commonsbooking-color-primary, #79b50d);
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day.location-closed {
+	background-color: var(--commonsbooking-color-greyedout, #ddd);
+	color: #222222a1;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day.no-timeframe {
+	background-color: var(--commonsbooking-color-greyedout, #ddd);
+	color: #222222a1;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day.booked {
+	background: linear-gradient(to top left, #ee7400 0%, #ee7400 calc(50% - 1px), #333 50%, #ee7400 calc(50% + 1px), #ee7400 100%);
+	color: #444;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-item-availability-day.partially-booked {
+	background: linear-gradient(to top left, #7fc600 0%, #7fc600 calc(50% - 1px), #333 50%, #ee7400 calc(50% + 1px), #ee7400 100%);
+	color: #444;
+}
+
+/* dirty hack coming up:*/
+.cb-vehicles-compatible-items .cb-postgrid-availability-days {
+	height: 20px;
+}
+
+.cb-vehicles-compatible-items .cb-postgrid-availability-month {
+	height: 30px;
+}
