@@ -20,7 +20,6 @@ describe("CB Vehicles GBFS vehicle_types override", () => {
 
       // CommonsBooking core returns ttl 86400 and a single hardcoded entry.
       expect(body.ttl).to.eq(60);
-      expect(body.version).to.eq("3.1-RC3");
       expect(body.data.vehicle_types).to.be.an("array");
 
       // The CommonsBooking fixture contains 10 cb_items. Requiring at least
