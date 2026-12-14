@@ -67,4 +67,4 @@ jobs:
           -s report.json
     - name: Assert GBFS feed is valid
       working-directory: gbfs-validator
-      run: jq -e '.summary.gbfsResult.hasErrors == false' report.json
+      run: jq -e '.summary.hasErrors == false' report.json
