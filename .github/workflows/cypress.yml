@@ -9,8 +9,12 @@ on:
       - main
 jobs:
   cypress:
-    name: E2E Tests
+    name: E2E Tests (CommonsBooking ${{ matrix.commonsbooking }})
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        commonsbooking: [release, master]
     steps:
     - name: Checkout
       uses: actions/checkout@v7
@@ -21,6 +25,19 @@ jobs:
         cache: npm
     - name: Build plugin
       run: npm run build -- --skip-zip
+    - name: Checkout CommonsBooking master
+      if: matrix.commonsbooking == 'master'
+      uses: actions/checkout@v7
+      with:
+        repository: wielebenwir/commonsbooking
+        ref: master
+        path: commonsbooking
+    - name: Set in wp-env
+      if: matrix.commonsbooking == 'master'
+      run: |
+        (cd commonsbooking && bin/build-zip.sh --skip-zip)
+        sed -i 's#https://downloads.wordpress.org/plugin/commonsbooking.zip#./commonsbooking/build/commonsbooking#' .wp-env.json
+        grep -qF '"./commonsbooking/build/commonsbooking"' .wp-env.json
     - name: Set up WP environment
       run: npm run env:start
     - name: Run Cypress
